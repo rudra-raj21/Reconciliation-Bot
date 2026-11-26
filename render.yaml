@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: reconcile-bot-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: DEMO_MOCK_AI
+        value: "true"
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: APP_PUBLIC_URL
+        value: "http://localhost:3000"

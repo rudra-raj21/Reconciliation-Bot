@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     database_url: str = f"sqlite:///{BASE_DIR / 'reconcile_bot.db'}"
     upload_dir: Path = BASE_DIR / "storage" / "uploads"
     generated_dir: Path = BASE_DIR / "storage" / "generated"
-    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+    cors_origins: str = "*"
 
     # Optional Live Omnichannel Comms Settings
     smtp_host: str = "smtp.gmail.com"

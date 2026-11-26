@@ -4,8 +4,9 @@ import React, { createContext, useContext, useEffect, useRef, useState } from "r
 import { api } from "./api";
 import type { AiModeConfig, AuditEventItem, RoiMetrics } from "./types";
 
-export const SSE_API_BASE =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+export const SSE_API_BASE = (
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
+).replace(/\/$/, "");
 
 export interface StreamEnvelope {
   event_type: string;

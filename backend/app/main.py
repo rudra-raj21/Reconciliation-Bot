@@ -24,6 +24,8 @@ from synthetic_gen.generator import generate_all_demo_artifacts
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    settings.upload_dir.mkdir(parents=True, exist_ok=True)
+    settings.generated_dir.mkdir(parents=True, exist_ok=True)
     Base.metadata.create_all(bind=engine)
     ensure_sqlite_schema_compatible(engine)
     with SessionLocal() as db:
@@ -55,10 +57,11 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+_allow_wildcard_cors = "*" in settings.cors_origin_list
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origin_list,
-    allow_credentials=True,
+    allow_origins=["*"] if _allow_wildcard_cors else settings.cors_origin_list,
+    allow_credentials=not _allow_wildcard_cors,
     allow_methods=["*"],
     allow_headers=["*"],
 )
