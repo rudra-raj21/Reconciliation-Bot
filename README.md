@@ -1,3 +1,5 @@
+
+TEAM CAMINOS
 # Autonomous Three-Way Invoice, PO & GRN Reconciliation Bot
 
 A hybrid AI + deterministic Accounts Payable (AP) verification platform that ingests unstructured Purchase Orders (POs), mobile-photo Goods Receipt Notes (GRNs), Vendor Invoices, and Credit Notes, aligns line items semantically, enforces exact Python `Decimal` arithmetic and N-to-M PO ledger controls, blocks BEC fraud & near-duplicates, compiles plain-English finance policies, and resolves vendor disputes end-to-end.
